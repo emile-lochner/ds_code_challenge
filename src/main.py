@@ -54,7 +54,7 @@ tic_start = time.perf_counter()
 task2.create_service_requests_table()
 task2.create_service_requests_validation_table()
 task2.join_service_requests_with_h3_cells(h3_cells_polygons)
-task2.check_h3_assignment_success_threshold(0.7)
+task2.check_h3_assignment_success_threshold(0.95, 0.3, 0.7)
 task2.validate_h3_indices()
 
 tic_end = time.perf_counter()
@@ -74,7 +74,8 @@ atlantis_centroid = task5.get_suburb_centroid_coords("Atlantis, Cape Town, South
 task5.create_requests_subset_for_wind_data(atlantis_centroid, arcminute_radius=1.0)
 task5.add_wind_data_to_subset()
 task5.anonymise_augmented_subsample_data()
-task5.export_anonymous_csv_file()
+task5.calculate_k_anonymity()
+task5.export_anonymous_csv_file(2)
 
 tic_end = time.perf_counter()
 dt = tic_end - tic_start
